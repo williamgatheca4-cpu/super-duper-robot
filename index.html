@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Super Duper Robot — creative technology, AI projects, video ideas and a virtual trading strategy lab.">
+  <title>Super Duper Robot | Build. Create. Learn.</title>
+  <style>
+    :root { color-scheme: dark; --bg:#080d18; --panel:#111a2b; --line:#26334b; --text:#edf3ff; --muted:#a6b3ca; --cyan:#56d9e8; --violet:#9b8cff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; background:radial-gradient(circle at 80% 0%,#1b2350 0,transparent 32%),var(--bg); color:var(--text); line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1100px,92%); margin:auto; }
+    header { position:sticky; top:0; z-index:5; background:#080d18dd; backdrop-filter:blur(14px); border-bottom:1px solid #ffffff12; }
+    nav { min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-weight:850; letter-spacing:.04em; } .brand span { color:var(--cyan); }
+    .navlinks { display:flex; gap:22px; color:var(--muted); font-size:.92rem; }
+    .navlinks a:hover { color:var(--cyan); }
+    .hero { padding:100px 0 82px; display:grid; grid-template-columns:1.25fr .75fr; gap:40px; align-items:center; }
+    .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.18em; font-size:.76rem; font-weight:800; }
+    h1 { font-size:clamp(2.7rem,7vw,5.3rem); line-height:1.02; letter-spacing:-.055em; margin:16px 0 20px; }
+    h1 span { background:linear-gradient(90deg,var(--cyan),var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { color:var(--muted); max-width:620px; font-size:1.1rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .btn { display:inline-block; border:1px solid var(--line); border-radius:12px; padding:11px 17px; font-weight:750; }
+    .primary { color:#07121c; background:linear-gradient(90deg,var(--cyan),#a6f1e8); border:0; }
+    .visual { min-height:300px; border:1px solid #ffffff1c; border-radius:28px; padding:28px; background:linear-gradient(145deg,#182746,#11172b 65%); box-shadow:0 25px 80px #0006; display:flex; flex-direction:column; justify-content:space-between; }
+    .orb { width:130px; height:130px; margin:10px auto; border-radius:50%; background:radial-gradient(circle at 35% 30%,#e8ffff,#56d9e8 20%,#655bdb 58%,#1b2146 75%); box-shadow:0 0 65px #56d9e866; }
+    .visual small { color:var(--muted); }
+    section { padding:65px 0; }
+    .section-head { max-width:650px; margin-bottom:28px; }
+    h2 { font-size:clamp(1.8rem,4vw,2.7rem); line-height:1.1; margin:8px 0 12px; }
+    .muted { color:var(--muted); }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card { border:1px solid var(--line); border-radius:18px; padding:23px; background:linear-gradient(160deg,#141f34,#0e1626); }
+    .card .symbol { font-size:1.6rem; } .card h3 { margin:10px 0 6px; } .card p { color:var(--muted); margin:0; }
+    .lab { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+    .panel { border:1px solid var(--line); border-radius:18px; padding:22px; background:#10192a; }
+    .balance { font-size:2.2rem; font-weight:850; color:var(--cyan); margin:4px 0 12px; }
+    label { display:block; color:var(--muted); font-size:.9rem; margin:12px 0 5px; }
+    input,select { width:100%; background:#080f1d; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:11px; font:inherit; }
+    button { cursor:pointer; font:inherit; }
+    .controls { display:flex; gap:10px; margin-top:14px; }
+    .controls button { flex:1; border:0; border-radius:10px; padding:11px; font-weight:800; background:var(--cyan); color:#07121c; }
+    .controls button:last-child { background:var(--violet); color:white; }
+    .notice { font-size:.84rem; color:var(--muted); border-left:3px solid var(--violet); padding-left:12px; margin-top:16px; }
+    #log { min-height:90px; color:var(--muted); font-size:.9rem; }
+    footer { border-top:1px solid #ffffff15; padding:28px 0 40px; color:var(--muted); font-size:.9rem; }
+    @media(max-width:760px) { .hero,.lab { grid-template-columns:1fr; } .hero { padding-top:65px; } .cards { grid-template-columns:1fr; } .navlinks { gap:12px; font-size:.8rem; } }
+    @media(max-width:430px) { .navlinks a:nth-child(2) { display:none; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><nav>
+    <a class="brand" href="#home">SUPER <span>DUPER</span> ROBOT</a>
+    <div class="navlinks"><a href="#projects">Projects</a><a href="#videos">Videos</a><a href="#lab">Strategy Lab</a></div>
+  </nav></div></header>
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Curiosity into creation</div>
+        <h1>Build ideas.<br><span>Make the future.</span></h1>
+        <p class="lead">A home for creative technology, robotics experiments, AI-powered projects, video production and learning through simulation.</p>
+        <div class="actions"><a class="btn primary" href="#projects">Explore projects</a><a class="btn" href="#lab">Try the virtual lab</a></div>
+      </div>
+      <div class="visual"><small>CREATIVE TECHNOLOGY / 001</small><div class="orb" aria-hidden="true"></div><div><strong>Think it. Build it. Improve it.</strong><br><small>One experiment at a time.</small></div></div>
+    </div>
+    <section id="projects"><div class="wrap">
+      <div class="section-head"><div class="eyebrow">What we're exploring</div><h2>Ideas become projects.</h2><p class="muted">Start small, learn the fundamentals and keep improving each build.</p></div>
+      <div class="cards">
+        <article class="card"><div class="symbol">🤖</div><h3>Robotics & AI</h3><p>Explore Python, sensors, automation concepts and beginner-friendly robotics builds.</p></article>
+        <article class="card" id="videos"><div class="symbol">🎬</div><h3>Video creation</h3><p>Plan short videos, write scripts, develop editing skills and share original ideas.</p></article>
+        <article class="card"><div class="symbol">📊</div><h3>Strategy learning</h3><p>Study charts, test ideas with virtual funds and learn why risk management matters.</p></article>
+      </div>
+    </div></section>
+    <section id="lab"><div class="wrap">
+      <div class="section-head"><div class="eyebrow">Learn without risking money</div><h2>Virtual strategy lab</h2><p class="muted">Practice recording hypothetical decisions using a made-up price. This is a learning demo, not a live market feed.</p></div>
+      <div class="lab">
+        <div class="panel">
+          <div class="muted">Starting virtual balance</div><div class="balance" id="balance">KSh 10,000</div>
+          <label for="amount">Practice amount (virtual KSh)</label><input id="amount" type="number" min="1" max="10000" value="500">
+          <label for="direction">Practice scenario</label><select id="direction"><option value="up">Price rises (hypothetical)</option><option value="down">Price falls (hypothetical)</option></select>
+          <div class="controls"><button id="record">Record practice</button><button id="reset">Reset lab</button></div>
+          <p class="notice">No real money, broker connection, deposits, withdrawals or live orders. The demo uses fictional outcomes for practice only.</p>
+        </div>
+        <div class="panel"><h3>Practice journal</h3><p class="muted">Use this space to notice how decisions affect a virtual balance.</p><div id="log" aria-live="polite">Your practice activity will appear here.</div><p class="muted" id="count">0 practice records</p></div>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap">© <span id="year"></span> Super Duper Robot · Built for learning, creativity and experimentation.</div></footer>
+  <script>
+    let balance = 10000;
+    let records = 0;
+    const balanceEl = document.getElementById('balance');
+    const logEl = document.getElementById('log');
+    const countEl = document.getElementById('count');
+    const format = n => 'KSh ' + Math.round(n).toLocaleString('en-KE');
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('record').addEventListener('click', () => {
+      const amount = Number(document.getElementById('amount').value);
+      const direction = document.getElementById('direction').value;
+      if (!Number.isFinite(amount) || amount <= 0 || amount > balance) {
+        logEl.textContent = 'Enter an amount greater than zero and no larger than your virtual balance.';
+        return;
+      }
+      // A fictional result is used only to demonstrate journaling, not to predict markets.
+      const change = Math.round(amount * 0.05) * (direction === 'up' ? 1 : -1);
+      balance += change;
+      records += 1;
+      balanceEl.textContent = format(balance);
+      logEl.textContent = (direction === 'up' ? 'Hypothetical rising-price scenario' : 'Hypothetical falling-price scenario') + ': virtual change ' + (change >= 0 ? '+' : '') + format(change) + '. This is a made-up example, not a forecast.';
+      countEl.textContent = records + (records === 1 ? ' practice record' : ' practice records');
+    });
+    document.getElementById('reset').addEventListener('click', () => {
+      balance = 10000; records = 0; balanceEl.textContent = format(balance);
+      logEl.textContent = 'Lab reset. Start a new practice session.';
+      countEl.textContent = '0 practice records';
+    });
+  </script>
+</body>
+</html>
