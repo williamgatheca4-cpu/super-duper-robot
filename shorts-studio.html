@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A beginner-friendly animated YouTube Shorts script and production planner for Super Duper Robot.">
+<title>Shorts Studio | Super Duper Robot</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111a2b;--line:#293750;--text:#edf3ff;--muted:#aab7cc;--cyan:#5ce1ed;--purple:#a18bff;--green:#85e0b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#252052 0,transparent 30%),var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,Segoe UI,sans-serif}
+.wrap{width:min(1080px,92%);margin:auto}header{border-bottom:1px solid #ffffff18;background:#080d18e8}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;letter-spacing:.04em}.brand span{color:var(--cyan)}.back{color:var(--muted);text-decoration:none;font-size:.9rem}
+main{padding:48px 0 70px}.eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:800}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.04;letter-spacing:-.04em;margin:10px 0}h1 span{color:var(--purple)}.intro{color:var(--muted);max-width:700px}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:18px;margin-top:30px;align-items:start}.panel{background:linear-gradient(155deg,#141f34,#0f1727);border:1px solid var(--line);border-radius:18px;padding:21px}.panel h2{font-size:1.15rem;margin:0 0 14px}
+label{display:block;color:var(--muted);font-size:.88rem;margin:13px 0 6px}input,select,textarea{width:100%;padding:11px 12px;background:#080f1d;border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit}textarea{min-height:74px;resize:vertical}
+button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:11px 15px;font-weight:800}.primary{background:linear-gradient(90deg,var(--cyan),#a5f2e9);color:#07121c;width:100%;margin-top:17px}.secondary{background:#242c48;color:var(--text);border:1px solid #465174}.btnrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.small{font-size:.82rem;color:var(--muted)}.output{min-height:240px}.empty{color:var(--muted);padding:24px 5px;text-align:center}.script-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.script-head h2{margin:0}.tag{font-size:.75rem;color:var(--cyan);border:1px solid #3d6874;border-radius:99px;padding:4px 9px}
+.scene{padding:14px 0;border-bottom:1px solid #ffffff14}.scene:last-child{border-bottom:0}.scene h3{font-size:.96rem;margin:0 0 6px;color:var(--cyan)}.scene p{margin:5px 0}.scene b{color:#fff}.production{margin-top:18px}.checklist{display:grid;gap:10px}.check{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;background:#0b1322;color:var(--muted)}.check input{width:18px;height:18px;margin:3px 0;accent-color:var(--cyan)}.progress{height:8px;background:#263149;border-radius:99px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .2s}.status{font-size:.85rem;color:var(--muted)}
+footer{border-top:1px solid #ffffff18;color:var(--muted);padding:25px 0;font-size:.85rem}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.nav{align-items:flex-start;padding:15px 0;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html" style="color:inherit;text-decoration:none">SUPER <span>DUPER</span> ROBOT</a><a class="back" href="index.html">← Back to home</a></div></header>
+<main class="wrap">
+<div class="eyebrow">Creator workspace / 001</div>
+<h1>Shorts <span>Studio</span></h1>
+<p class="intro">Plan an animated Technology & AI Short: generate a starter script, map each scene, then follow the production checklist. This first version works in your browser and does not need an API key.</p>
+<div class="layout">
+<aside class="panel">
+<h2>1. Video brief</h2>
+<label for="topic">Video topic</label><input id="topic" value="How AI learns from examples">
+<label for="style">Visual style</label><select id="style"><option>Animated</option><option>2D motion graphics</option><option>3D cartoon</option><option>Whiteboard animation</option></select>
+<label for="duration">Target duration</label><select id="duration"><option value="30">30 seconds</option><option value="45" selected>45 seconds</option><option value="60">60 seconds</option></select>
+<label for="audience">Audience</label><select id="audience"><option>Curious beginners</option><option>Students</option><option>Technology fans</option></select>
+<label for="tone">Tone</label><select id="tone"><option>Fun and clear</option><option>Mysterious</option><option>Inspiring</option></select>
+<button class="primary" id="generate">Generate script</button>
+<p class="small">The generator uses built-in writing templates. It is not connected to a live AI model yet.</p>
+</aside>
+<div>
+<section class="panel output" id="scriptPanel" aria-live="polite">
+<div class="empty">✨ Your script will appear here. Choose a topic and select “Generate script”.</div>
+</section>
+<section class="panel production">
+<h2>2. Production checklist</h2>
+<p class="small">Tick each step as you complete it. Your progress is saved only while this page remains open.</p>
+<div class="progress"><div class="bar" id="bar"></div></div><div class="status" id="progressText">0 of 7 steps complete</div>
+<div class="checklist" id="checks">
+<label class="check"><input type="checkbox"> Confirm the facts and simplify the explanation.</label>
+<label class="check"><input type="checkbox"> Create or source original visuals for every scene.</label>
+<label class="check"><input type="checkbox"> Record narration in a quiet place.</label>
+<label class="check"><input type="checkbox"> Assemble scenes in a video editor (vertical 9:16).</label>
+<label class="check"><input type="checkbox"> Add readable captions and sound effects you may use.</label>
+<label class="check"><input type="checkbox"> Watch the full video and check timing and spelling.</label>
+<label class="check"><input type="checkbox"> Export, then prepare an accurate title and description.</label>
+</div>
+</section>
+</div>
+</div>
+</main>
+<footer><div class="wrap">Super Duper Robot · Shorts Studio · Make original work and check facts before publishing.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function buildScript(){
+ const topic=$('topic').value.trim()||'a surprising idea in technology';
+ const style=$('style').value, duration=Number($('duration').value), audience=$('audience').value, tone=$('tone').value;
+ const beats=duration===30?[
+  ['0–4s','HOOK','What if a computer could learn from examples instead of being told every single rule?','A cartoon robot looks at a puzzle; question pops onto screen.'],
+  ['4–13s','EXPLAIN','That is one idea behind machine learning. A system studies examples and looks for patterns.','Show three labelled pictures flowing into a friendly animated computer.'],
+  ['13–23s','EXAMPLE','Show it many pictures of cats and dogs. Over time, it can learn clues that help it sort new pictures.','Animated image cards are sorted into two colourful groups.'],
+  ['23–30s','WRAP-UP','It is not magic: the examples and the way the system is trained matter. What should we explore next?','Robot gives a thumbs-up; end card asks viewers for the next topic.']
+ ]:duration===45?[
+  ['0–5s','HOOK','How can a computer learn to recognise something it has never seen before?','A curious robot holds up a mystery picture; bold question text.'],
+  ['5–15s','THE IDEA','One approach is machine learning. Instead of writing every possible rule, people train a model using examples.','A simple animated flow: examples → model → pattern finder.'],
+  ['15–27s','AN EXAMPLE','Imagine showing a model lots of labelled pictures of cats and dogs. It looks for patterns that help tell the groups apart.','Picture cards appear; ears, shapes and other visual clues are highlighted.'],
+  ['27–37s','IMPORTANT DETAIL','The model can make mistakes, especially if its examples are limited or unfairly chosen. Good data and careful testing matter.','A sorting robot pauses at a tricky picture; a “test it” stamp appears.'],
+  ['37–45s','WRAP-UP','That is a simple introduction to learning from examples. Which AI idea should we animate next?','Robot waves; comment prompt and channel name appear.']
+ ]:[
+  ['0–6s','HOOK','A computer can learn patterns from examples. But what does that actually mean?','A bright animated question appears beside a friendly robot.'],
+  ['6–18s','THE IDEA','In machine learning, people provide examples so a model can find patterns in data. The model uses those patterns to make a prediction or sort something.','Animate data cards entering a model and a result coming out.'],
+  ['18–32s','EXAMPLE','Think about sorting pictures of cats and dogs. With many labelled examples, a model may learn visual clues that often distinguish them.','Show labelled picture cards, then a new picture being classified.'],
+  ['32–46s','LIMITS','But learning from examples is not the same as understanding everything. Missing, inaccurate or biased examples can lead to poor results.','Show a “check the data” magnifying glass and a gentle error symbol.'],
+  ['46–60s','WRAP-UP','That is why people test models and improve the data. AI is a tool people design and evaluate. What should we explain next?','Robot points to a checklist, then a clean end card.']
+ ];
+ const sceneHtml=beats.map((b,i)=>'<article class="scene"><h3>SCENE '+(i+1)+' · '+b[0]+' · '+b[1]+'</h3><p><b>Narration:</b> '+esc(b[2])+'</p><p><b>Animation direction:</b> '+esc(b[3])+'</p><p><b>On-screen text:</b> '+esc(i===0?topic:i===beats.length-1?'Follow for more simple tech explainers':b[1])+'</p></article>').join('');
+ const title=topic+' — explained simply';
+ const description='A short animated introduction for '+audience.toLowerCase()+'. Learn one technology idea in a simple, visual way. #AI #Technology #Shorts';
+ $('scriptPanel').innerHTML='<div class="script-head"><h2>3. Your starter script</h2><span class="tag">'+duration+' seconds · '+esc(style)+'</span></div><p class="small">Tone: '+esc(tone)+' · Review the facts and adjust the wording to sound like you.</p><div class="scene"><h3>VIDEO TITLE</h3><p>'+esc(title)+'</p></div>'+sceneHtml+'<div class="scene"><h3>UPLOAD NOTES</h3><p><b>Suggested title:</b> '+esc(title)+'</p><p><b>Description:</b> '+esc(description)+'</p><p><b>Format:</b> Vertical 9:16 · captions on · clear narration</p></div><div class="btnrow"><button class="secondary" id="copyScript">Copy script & notes</button><button class="secondary" id="newIdea">Try another version</button></div>';
+ $('copyScript').addEventListener('click',()=>{const textContent=$('scriptPanel').innerText;navigator.clipboard?.writeText(textContent).then(()=>{$('copyScript').textContent='Copied!';}).catch(()=>{$('copyScript').textContent='Select and copy the text';});});
+ $('newIdea').addEventListener('click',buildScript);
+}
+$('generate').addEventListener('click',buildScript);
+function updateProgress(){const all=[...document.querySelectorAll('#checks input')],done=all.filter(x=>x.checked).length;$('bar').style.width=(done/all.length*100)+'%';$('progressText').textContent=done+' of '+all.length+' steps complete';}
+document.querySelectorAll('#checks input').forEach(x=>x.addEventListener('change',updateProgress));
+</script>
+</body>
+</html>
