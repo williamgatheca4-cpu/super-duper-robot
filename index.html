@@ -1,122 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Super Duper Robot — creative technology, AI projects, video ideas and a virtual trading strategy lab.">
-  <title>Super Duper Robot | Build. Create. Learn.</title>
-  <style>
-    :root { color-scheme: dark; --bg:#080d18; --panel:#111a2b; --line:#26334b; --text:#edf3ff; --muted:#a6b3ca; --cyan:#56d9e8; --violet:#9b8cff; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; background:radial-gradient(circle at 80% 0%,#1b2350 0,transparent 32%),var(--bg); color:var(--text); line-height:1.6; }
-    a { color:inherit; text-decoration:none; }
-    .wrap { width:min(1100px,92%); margin:auto; }
-    header { position:sticky; top:0; z-index:5; background:#080d18dd; backdrop-filter:blur(14px); border-bottom:1px solid #ffffff12; }
-    nav { min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-    .brand { font-weight:850; letter-spacing:.04em; } .brand span { color:var(--cyan); }
-    .navlinks { display:flex; gap:22px; color:var(--muted); font-size:.92rem; }
-    .navlinks a:hover { color:var(--cyan); }
-    .hero { padding:100px 0 82px; display:grid; grid-template-columns:1.25fr .75fr; gap:40px; align-items:center; }
-    .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.18em; font-size:.76rem; font-weight:800; }
-    h1 { font-size:clamp(2.7rem,7vw,5.3rem); line-height:1.02; letter-spacing:-.055em; margin:16px 0 20px; }
-    h1 span { background:linear-gradient(90deg,var(--cyan),var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .lead { color:var(--muted); max-width:620px; font-size:1.1rem; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-    .btn { display:inline-block; border:1px solid var(--line); border-radius:12px; padding:11px 17px; font-weight:750; }
-    .primary { color:#07121c; background:linear-gradient(90deg,var(--cyan),#a6f1e8); border:0; }
-    .visual { min-height:300px; border:1px solid #ffffff1c; border-radius:28px; padding:28px; background:linear-gradient(145deg,#182746,#11172b 65%); box-shadow:0 25px 80px #0006; display:flex; flex-direction:column; justify-content:space-between; }
-    .orb { width:130px; height:130px; margin:10px auto; border-radius:50%; background:radial-gradient(circle at 35% 30%,#e8ffff,#56d9e8 20%,#655bdb 58%,#1b2146 75%); box-shadow:0 0 65px #56d9e866; }
-    .visual small { color:var(--muted); }
-    section { padding:65px 0; }
-    .section-head { max-width:650px; margin-bottom:28px; }
-    h2 { font-size:clamp(1.8rem,4vw,2.7rem); line-height:1.1; margin:8px 0 12px; }
-    .muted { color:var(--muted); }
-    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .card { border:1px solid var(--line); border-radius:18px; padding:23px; background:linear-gradient(160deg,#141f34,#0e1626); }
-    .card .symbol { font-size:1.6rem; } .card h3 { margin:10px 0 6px; } .card p { color:var(--muted); margin:0; }
-    .lab { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
-    .panel { border:1px solid var(--line); border-radius:18px; padding:22px; background:#10192a; }
-    .balance { font-size:2.2rem; font-weight:850; color:var(--cyan); margin:4px 0 12px; }
-    label { display:block; color:var(--muted); font-size:.9rem; margin:12px 0 5px; }
-    input,select { width:100%; background:#080f1d; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:11px; font:inherit; }
-    button { cursor:pointer; font:inherit; }
-    .controls { display:flex; gap:10px; margin-top:14px; }
-    .controls button { flex:1; border:0; border-radius:10px; padding:11px; font-weight:800; background:var(--cyan); color:#07121c; }
-    .controls button:last-child { background:var(--violet); color:white; }
-    .notice { font-size:.84rem; color:var(--muted); border-left:3px solid var(--violet); padding-left:12px; margin-top:16px; }
-    #log { min-height:90px; color:var(--muted); font-size:.9rem; }
-    footer { border-top:1px solid #ffffff15; padding:28px 0 40px; color:var(--muted); font-size:.9rem; }
-    @media(max-width:760px) { .hero,.lab { grid-template-columns:1fr; } .hero { padding-top:65px; } .cards { grid-template-columns:1fr; } .navlinks { gap:12px; font-size:.8rem; } }
-    @media(max-width:430px) { .navlinks a:nth-child(2) { display:none; } }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="JARVIS — a voice-enabled market research and strategy-learning workspace.">
+<title>JARVIS | Market Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#142139;--line:#263854;--text:#edf4ff;--muted:#9eafc8;--cyan:#63e2ee;--violet:#a99aff;--green:#66ddb0;--amber:#f2c477;--red:#ff8294}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#26346a 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:0 24px}.top{height:76px;border-bottom:1px solid #ffffff16;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.12em}.logo{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#63e2ee 28%,#6963cb 65%,#172344);box-shadow:0 0 28px #63e27755}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.2em}.status{font-size:12px;color:var(--green);border:1px solid #66ddb055;padding:7px 11px;border-radius:99px}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:25px 0 60px}.side{border:1px solid var(--line);background:#0d1728;border-radius:18px;padding:14px;height:max-content;position:sticky;top:16px}.nav{width:100%;text-align:left;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:10px;margin:2px 0}.nav.active,.nav:hover{background:#1a2a45;color:var(--cyan)}.side-note{font-size:11px;color:var(--muted);padding:14px 10px 4px}.main{min-width:0}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin:4px 0 22px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.18em;font-weight:800;text-transform:uppercase}h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.04em;line-height:1.1;margin:7px 0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.card{background:linear-gradient(145deg,#14223a,#0e1829);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:24px;font-weight:800;margin-top:5px}.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--cyan);background:#63e2ee12;border:1px solid #63e2ee35;padding:4px 8px;border-radius:99px}.two{grid-template-columns:1.2fr .8fr}.three{grid-template-columns:repeat(3,1fr)}.market-row{display:grid;grid-template-columns:1.1fr 1fr .7fr;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff12;align-items:center}.market-row:last-child{border:0}.asset{font-weight:750}.price{font-variant-numeric:tabular-nums}.positive{color:var(--green)}.negative{color:var(--red)}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}input,textarea,select{width:100%;background:#081221;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--text);outline:none}textarea{min-height:100px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--cyan)}.btn{border:1px solid var(--line);background:#172640;color:var(--text);padding:10px 14px;border-radius:10px;font-weight:750}.btn.primary{background:linear-gradient(90deg,var(--cyan),#a8f1e8);color:#06121a;border:0}.btn.ghost{background:transparent}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap}.voicebox{display:flex;flex-direction:column;align-items:center;text-align:center;padding:25px}.orb{width:118px;height:118px;border-radius:50%;margin:8px auto 18px;background:radial-gradient(circle at 35% 28%,#fff,#70f0ee 20%,#7771df 57%,#19264c 76%);box-shadow:0 0 45px #63e2ee55;display:grid;place-items:center}.orb span{font-size:27px}.orb.speaking{animation:pulse 1.1s infinite alternate}@keyframes pulse{to{transform:scale(1.07);box-shadow:0 0 70px #63e2ee99}}.chatlog{height:230px;overflow:auto;background:#081221;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}.msg{margin:8px 0;padding:9px 11px;border-radius:10px;max-width:90%;white-space:pre-wrap}.msg.jarvis{background:#172a43;border:1px solid #63e2ee22}.msg.user{background:#29234a;margin-left:auto}.notice{border-left:3px solid var(--amber);padding:10px 12px;background:#f2c4770c;color:#d5c9ac;font-size:12px;margin-top:14px}.rule{padding:12px;border:1px solid var(--line);border-radius:11px;margin:9px 0;background:#0b1525}.rule strong{display:block}.empty{color:var(--muted);font-size:13px;padding:16px 0}.foot{border-top:1px solid #ffffff14;padding:20px 0 35px;color:var(--muted);font-size:11px}.tag{font-size:10px;color:var(--amber)}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar select{width:auto;min-width:120px}.newsitem{border-bottom:1px solid #ffffff13;padding:12px 0}.newsitem:last-child{border:0}.mono{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)}@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:4px}.nav{white-space:nowrap;width:auto}.side-note{display:none}}@media(max-width:560px){.shell{padding:0 13px}.top{height:65px}.status{font-size:10px}.stats,.three{grid-template-columns:1fr 1fr}.market-row{grid-template-columns:1fr .9fr .7fr;font-size:12px}.heading{display:block}.heading .toolbar{margin-top:12px}}
+</style>
 </head>
 <body>
-  <header><div class="wrap"><nav>
-    <a class="brand" href="#home">SUPER <span>DUPER</span> ROBOT</a>
-    <div class="navlinks"><a href="#projects">Projects</a><a href="#videos">Videos</a><a href="#lab">Strategy Lab</a></div>
-  </nav></div></header>
-  <main>
-    <div class="wrap hero" id="home">
-      <div>
-        <div class="eyebrow">Curiosity into creation</div>
-        <h1>Build ideas.<br><span>Make the future.</span></h1>
-        <p class="lead">A home for creative technology, robotics experiments, AI-powered projects, video production and learning through simulation.</p>
-        <div class="actions"><a class="btn primary" href="#projects">Explore projects</a><a class="btn" href="#lab">Try the virtual lab</a></div>
-      </div>
-      <div class="visual"><small>CREATIVE TECHNOLOGY / 001</small><div class="orb" aria-hidden="true"></div><div><strong>Think it. Build it. Improve it.</strong><br><small>One experiment at a time.</small></div></div>
-    </div>
-    <section id="projects"><div class="wrap">
-      <div class="section-head"><div class="eyebrow">What we're exploring</div><h2>Ideas become projects.</h2><p class="muted">Start small, learn the fundamentals and keep improving each build.</p></div>
-      <div class="cards">
-        <article class="card"><div class="symbol">🤖</div><h3>Robotics & AI</h3><p>Explore Python, sensors, automation concepts and beginner-friendly robotics builds.</p></article>
-        <article class="card" id="videos"><div class="symbol">🎬</div><h3>Video creation</h3><p>Plan short videos, write scripts, develop editing skills and share original ideas.</p></article>
-        <article class="card"><div class="symbol">📊</div><h3>Strategy learning</h3><p>Study charts, test ideas with virtual funds and learn why risk management matters.</p></article>
-      </div>
-    </div></section>
-    <section id="lab"><div class="wrap">
-      <div class="section-head"><div class="eyebrow">Learn without risking money</div><h2>Virtual strategy lab</h2><p class="muted">Practice recording hypothetical decisions using a made-up price. This is a learning demo, not a live market feed.</p></div>
-      <div class="lab">
-        <div class="panel">
-          <div class="muted">Starting virtual balance</div><div class="balance" id="balance">KSh 10,000</div>
-          <label for="amount">Practice amount (virtual KSh)</label><input id="amount" type="number" min="1" max="10000" value="500">
-          <label for="direction">Practice scenario</label><select id="direction"><option value="up">Price rises (hypothetical)</option><option value="down">Price falls (hypothetical)</option></select>
-          <div class="controls"><button id="record">Record practice</button><button id="reset">Reset lab</button></div>
-          <p class="notice">No real money, broker connection, deposits, withdrawals or live orders. The demo uses fictional outcomes for practice only.</p>
-        </div>
-        <div class="panel"><h3>Practice journal</h3><p class="muted">Use this space to notice how decisions affect a virtual balance.</p><div id="log" aria-live="polite">Your practice activity will appear here.</div><p class="muted" id="count">0 practice records</p></div>
-      </div>
-    </div></section>
-  </main>
-  <footer><div class="wrap">© <span id="year"></span> Super Duper Robot · Built for learning, creativity and experimentation.</div></footer>
-  <script>
-    let balance = 10000;
-    let records = 0;
-    const balanceEl = document.getElementById('balance');
-    const logEl = document.getElementById('log');
-    const countEl = document.getElementById('count');
-    const format = n => 'KSh ' + Math.round(n).toLocaleString('en-KE');
-    document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('record').addEventListener('click', () => {
-      const amount = Number(document.getElementById('amount').value);
-      const direction = document.getElementById('direction').value;
-      if (!Number.isFinite(amount) || amount <= 0 || amount > balance) {
-        logEl.textContent = 'Enter an amount greater than zero and no larger than your virtual balance.';
-        return;
-      }
-      // A fictional result is used only to demonstrate journaling, not to predict markets.
-      const change = Math.round(amount * 0.05) * (direction === 'up' ? 1 : -1);
-      balance += change;
-      records += 1;
-      balanceEl.textContent = format(balance);
-      logEl.textContent = (direction === 'up' ? 'Hypothetical rising-price scenario' : 'Hypothetical falling-price scenario') + ': virtual change ' + (change >= 0 ? '+' : '') + format(change) + '. This is a made-up example, not a forecast.';
-      countEl.textContent = records + (records === 1 ? ' practice record' : ' practice records');
-    });
-    document.getElementById('reset').addEventListener('click', () => {
-      balance = 10000; records = 0; balanceEl.textContent = format(balance);
-      logEl.textContent = 'Lab reset. Start a new practice session.';
-      countEl.textContent = '0 practice records';
-    });
-  </script>
-</body>
-</html>
+<div class="shell">
+<header class="top"><div class="brand"><div class="logo"></div><div>JARVIS <small>MARKET INTELLIGENCE SYSTEM</small></div></div><div class="status">● LEARNING MODE · SIMULATION ONLY</div></header>
+<div class="layout">
+<aside class="side">
+<button class="nav active" data-page="overview">◈ &nbsp; Overview</button><button class="nav" data-page="assistant">◉ &nbsp; Voice assistant</button><button class="nav" data-page="strategies">⌘ &nbsp; Strategy library</button><button class="nav" data-page="intel">⌁ &nbsp; News + market lab</button><button class="nav" data-page="journal">▤ &nbsp; Learning journal</button>
+<div class="side-note">JARVIS PROTOTYPE 0.1<br>Local demo · No broker connection</div>
+</aside>
+<main class="main">
+<section class="page active" id="overview">
+<div class="heading"><div><div class="eyebrow">Personal market research assistant</div><h1>Good day. I'm JARVIS.</h1><div class="muted">Your voice-enabled workspace for learning strategies and understanding market context.</div></div><span class="pill">● SYSTEM ONLINE</span></div>
+<div class="grid stats"><div class="card"><div class="stat-label">Saved strategies</div><div class="stat-value" id="statStrategies">0</div><div class="small muted">Your personal rulebook</div></div><div class="card"><div class="stat-label">Journal entries</div><div class="stat-value" id="statJournal">0</div><div class="small muted">Research notes saved</div></div><div class="card"><div class="stat-label">Markets covered</div><div class="stat-value">04</div><div class="small muted">Forex · Crypto · Stocks · Commodities</div></div><div class="card"><div class="stat-label">Live data connection</div><div class="stat-value" style="font-size:18px;color:var(--amber)">Not connected</div><div class="small muted">Demo data only</div></div></div>
+<div class="grid two"><div class="card"><div class="heading"><div><h2>Market watch</h2><div class="small muted">Illustrative sample values — not live prices</div></div><span class="pill">DEMO</span></div><div id="marketList"><div class="market-row"><span class="asset">EUR/USD</span><span class="price">1.0842</span><span class="positive">+0.24%</span></div><div class="market-row"><span class="asset">BTC/USD</span><span class="price">$67,420</span><span class="negative">−0.80%</span></div><div class="market-row"><span class="asset">S&P 500</span><span class="price">5,240.10</span><span class="positive">+0.31%</span></div><div class="market-row"><span class="asset">Gold</span><span class="price">$2,180</span><span class="positive">+0.12%</span></div></div></div>
+<div class="card voicebox"><div class="eyebrow">Your assistant</div><div class="orb"><span>◉</span></div><h2>Ready when you are.</h2><p class="muted small">Ask me to review your saved strategy, compare notes, or explain the information you enter.</p><button class="btn primary" data-go="assistant">Talk to JARVIS</button></div></div>
+<div class="notice">This first version is a front-end prototype. Market values and news are examples, not live feeds. It does not give personalised financial recommendations, place trades, or connect to a broker.</div>
+</section>
+<section class="page" id="assistant">
+<div class="heading"><div><div class="eyebrow">Natural voice interface</div><h1>Talk to JARVIS.</h1><div class="muted">Speak or type. The browser's available speech voices are used for spoken replies.</div></div></div>
+<div class="grid two"><div class="card voicebox"><div class="orb" id="voiceOrb"><span>◉</span></div><h2 id="voiceStatus">Listening is ready</h2><p class="muted small">Professional female voice preference · Depends on voices installed in your browser/device.</p><div class="actions"><button class="btn primary" id="micBtn">🎙 Start speaking</button><button class="btn" id="stopBtn">Stop voice</button></div><div class="notice">Microphone access requires your permission and a secure website connection (HTTPS or localhost). If speech recognition is unavailable, use the text box.</div></div>
+<div class="card"><h2>Conversation</h2><div class="chatlog" id="chatlog"><div class="msg jarvis">Hello. I'm JARVIS. I can help you review strategies you've saved and analyse market/news notes you enter. This prototype uses local demo logic, not a connected AI model or live market feed.</div></div><div class="field"><label for="chatInput">Message JARVIS</label><input id="chatInput" placeholder="e.g. Summarise my saved strategy rules"></div><div class="actions"><button class="btn primary" id="sendBtn">Send message</button><button class="btn ghost" id="speakLastBtn">Read last reply aloud</button></div></div></div>
+</section>
+<section class="page" id="strategies">
+<div class="heading"><div><div class="eyebrow">Personal knowledge base</div><h1>Strategy library.</h1><div class="muted">Save your own trading rules. JARVIS can refer to them in this browser.</div></div></div>
+<div class="grid two"><div class="card"><h2>Add a strategy</h2><div class="field"><label for="strategyName">Strategy name</label><input id="strategyName" placeholder="e.g. Trend + pullback setup"></div><div class="field"><label for="strategyMarket">Market</label><select id="strategyMarket"><option>Forex</option><option>Crypto</option><option>Stocks</option><option>Commodities</option><option>Multi-market</option></select></div><div class="field"><label for="strategyRules">Rules and conditions</label><textarea id="strategyRules" placeholder="Describe your entry conditions, confirmation, timeframe, invalidation and risk rules..."></textarea></div><button class="btn primary" id="saveStrategy">Save strategy</button><p class="small muted">Saved in this browser only. It is not uploaded to a server or used to train an AI model.</p></div><div class="card"><h2>Your saved strategies</h2><div id="strategyList" class="empty">No strategies saved yet. Add your first set of rules.</div></div></div>
+</section>
+<section class="page" id="intel">
+<div class="heading"><div><div class="eyebrow">Context analysis workspace</div><h1>News + market lab.</h1><div class="muted">Bring a market observation and a news item together. JARVIS checks for a possible relationship and flags missing evidence.</div></div></div>
+<div class="grid two"><div class="card"><h2>Enter research notes</h2><div class="field"><label for="intelMarket">Market / asset</label><select id="intelMarket"><option>EUR/USD · Forex</option><option>BTC/USD · Crypto</option><option>Major stock index · Stocks</option><option>Gold · Commodities</option><option>Other</option></select></div><div class="field"><label for="marketNote">Market observation</label><textarea id="marketNote" placeholder="What changed? Include timeframe, price movement, volume or source if known."></textarea></div><div class="field"><label for="newsNote">News headline / report and source</label><textarea id="newsNote" placeholder="Paste the headline, publication, date and link or a short factual summary."></textarea></div><div class="actions"><button class="btn primary" id="analyseBtn">Analyse together</button><button class="btn" id="clearIntel">Clear</button></div></div><div class="card"><h2>JARVIS research assessment</h2><div id="analysisResult" class="empty">Your combined analysis will appear here. Add both notes for a more useful comparison.</div></div></div>
+<div class="notice">This is a structured note-comparison demo, not an AI news verification service. It cannot fetch or verify current headlines in this version. Always check the original publisher, date, and independent sources.</div>
+</section>
+<section class="page" id="journal">
+<div class="heading"><div><div class="eyebrow">Think clearly · Record evidence</div><h1>Learning journal.</h1><div class="muted">Keep a record of observations, hypotheses and what you learned.</div></div><button class="btn" id="exportJournal">Export notes</button></div>
+<div class="card"><div class="field"><label for="journalText">New journal entry</label><textarea id="journalText" placeholder="What did you observe? What evidence supports your idea? What could prove it wrong?"></textarea></div><button class="btn primary" id="saveJournal">Save entry</button><div id="journalList" style="margin-top:18px" class="empty">No journal entries yet.</div></div>
+</section>
+</main></div>
+<div class="foot">JARVIS prototype · Educational research and simulation only · No live trading, broker integration, or investment advice.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('jarvis_'+key))??fallback}catch{return fallback}};
+const write=(key,value)=>localStorage.setItem('jarvis_'+key,JSON.stringify(value));
+let strategies=read('strategies',[]), journal=read('journal',[]), lastReply='';
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ $('statStrategies').textContent=strategies.length;$('statJournal').textContent=journal.length;
+ $('strategyList').innerHTML=strategies.length?strategies.map((s,i)=>'<div class="rule"><strong>'+escapeHTML(s.name)+'</strong><span class="pill">'+escapeHTML(s.market)+'</span><p class="small muted">'+escapeHTML(s.rules)+'</p><button class="btn" data-delete-strategy="'+i+'">Delete</button></div>').join(''):'<div class="empty">No strategies saved yet. Add your first set of rules.</div>';
+ $('journalList').innerHTML=journal.length?[...journal].reverse().map(j=>'<div class="rule"><span class="mono">'+escapeHTML(j.date)+'</span><p>'+escapeHTML(j.text)+'</p></div>').join(''):'<div class="empty">No journal entries yet.</div>';
+}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+$('saveStrategy').onclick=()=>{const name=$('strategyName').value.trim(),rules=$('strategyRules').value.trim();if(!name||!rules){alert('Please enter a strategy name and its rules.');return}strategies.push({name,market:$('strategyMarket').value,rules});write('strategies',strategies);$('strategyName').value='';$('strategyRules').value='';render()};
+$('strategyList').onclick=e=>{const b=e.target.closest('[data-delete-strategy]');if(!b)return;strategies.splice(Number(b.dataset.deleteStrategy),1);write('strategies',strategies);render()};
+$('saveJournal').onclick=()=>{const t=$('journalText').value.trim();if(!t)return;journal.push({text:t,date:new Date().toLocaleString()});write('journal',journal);$('journalText').value='';render()};
+$('exportJournal').onclick=()=>{const blob=new Blob([journal.map(j=>j.date+'\n'+j.text).join('\n\n---\n\n')],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jarvis-learning-journal.txt';a.click();URL.revokeObjectURL(a.href)};
+$('analyseBtn').onclick=()=>{const m=$('intelMarket').value,market=$('marketNote').value.trim(),news=$('newsNote').value.trim();if(!market||!news){$('analysisResult').textContent='Please enter both a market observation and a news report.';return}const terms=(news.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>w.length>4),hits=[...new Set(terms.filter(w=>market.toLowerCase().includes(w)))];$('analysisResult').innerHTML='<span class="pill">STRUCTURED REVIEW · '+escapeHTML(m)+'</span><h3 style="margin-top:14px">What we have</h3><p class="small">Market note: '+escapeHTML(market)+'</p><p class="small">News note: '+escapeHTML(news)+'</p><h3>Possible connection</h3><p class="small">'+(hits.length?'Shared terms worth investigating: <b>'+hits.map(escapeHTML).join(', ')+'</b>. This is a text overlap, not proof that the news caused the price movement.':'No obvious shared keywords were found. The relationship may still exist, but needs independent research.')+'</p><h3>Questions to verify</h3><ul class="small"><li>Did the report appear before the observed market move?</li><li>Is the publisher reliable and is the headline confirmed elsewhere?</li><li>Could other events explain the movement?</li><li>What evidence would disprove the proposed explanation?</li></ul><p class="tag">No directional prediction or trade signal generated.</p>'};
+$('clearIntel').onclick=()=>{$('marketNote').value='';$('newsNote').value='';$('analysisResult').textContent='Your combined analysis will appear here.'};
+function addMsg(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('chatlog').appendChild(d);$('chatlog').scrollTop=$('chatlog').scrollHeight}
+function answer(q){const s=q.toLowerCase();let r;if(/strategy|rule|method/.test(s)){r=strategies.length?'You have '+strategies.length+' saved strategies. '+strategies.map(x=>x.name+' for '+x.market+': '+x.rules).join(' | '):'Your strategy library is empty. Open Strategy Library and save your rules first.'}else if(/news|market|analyse|analyze|price/.test(s)){r='I can compare information you provide in the News + Market Lab. This prototype has no live news or market-data connection, so I cannot confirm current events or prices. Enter a dated news source and a market observation there.'}else if(/hello|hi|hey/.test(s)){r='Hello. I'm JARVIS, your market research and strategy-learning assistant. What would you like to study today?'}else if(/help|what can you do/.test(s)){r='I can recall strategies saved in this browser, help structure research notes, and guide you through a news-versus-market comparison. Live feeds and a hosted AI model are not connected yet.'}else{r='I have recorded your question in this conversation, but this prototype does not yet connect to a full language model. Try asking about your saved strategies, or enter market and news notes in the research lab.'}return r}
+function send(){const q=$('chatInput').value.trim();if(!q)return;addMsg(q,'user');$('chatInput').value='';lastReply=answer(q);addMsg(lastReply,'jarvis')}
+$('sendBtn').onclick=send;$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+let voices=[];function loadVoices(){voices=window.speechSynthesis? speechSynthesis.getVoices():[]}if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function speak(text){if(!('speechSynthesis'in window)){ $('voiceStatus').textContent='Speech output is not supported in this browser.';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const female=voices.find(v=>/female|samantha|victoria|zira|aria|jenny|susan/i.test(v.name))||voices.find(v=>/^en/i.test(v.lang));if(female)u.voice=female;u.rate=1;u.pitch=1.04;u.onstart=()=>{$('voiceOrb').classList.add('speaking');$('voiceStatus').textContent='JARVIS is speaking'};u.onend=()=>{$('voiceOrb').classList.remove('speaking');$('voiceStatus').textContent='Ready for your next question'};speechSynthesis.speak(u)}
+$('speakLastBtn').onclick=()=>{if(lastReply)speak(lastReply)};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let recognition=null;
+if(SR){recognition=new SR();recognition.lang='en-US';recognition.interimResults=false;recognition.onstart=()=>{$('voiceStatus').textContent='Listening…';$('micBtn').textContent='Listening…'};recognition.onresult=e=>{$('chatInput').value=e.results[0][0].transcript;send();setTimeout(()=>speak(lastReply),250)};recognition.onerror=e=>{$('voiceStatus').textContent='Microphone issue: '+e.error+' · You can type instead.'};recognition.onend=()=>{$('micBtn').textContent='🎙 Start speaking';if($('voiceStatus').textContent==='Listening…')$('voiceStatus').textContent='Listening is ready'}}else{$('micBtn').disabled=true;$('micBtn').textContent='Speech input unavailable'}
+$('micBtn').onclick=()=>{if(recognition){try{recognition.start()}catch(e){$('voiceStatus').textContent='Voice input is already active.'}}};
+$('stopBtn').onclick=()=>{if(recognition)recognition.stop();if('speechSynthesis'in window)speechSynthesis.cancel();$('voiceOrb').classList.remove('speaking');$('voiceStatus').textContent='Voice stopped'};
+render();
+</script>
+</body></html>
